@@ -113,7 +113,7 @@ COPY --chown=${LOCAL_USER}:${LOCAL_GID} extensions/local-llm.ts /home/${LOCAL_US
 
 # Show the banner on interactive logins; mirror bash/Dockerfile's bashrc setup.
 RUN echo '[ ! -z "$TERM" -a -r /etc/motd ] && /etc/motd' >> /home/${LOCAL_USER}/.bashrc && \
-    echo 'set-option -g status off' > /home/${LOCAL_USER}/.tmux.conf
+    printf 'set-option -g status off\nset -g extended-keys on\n' > /home/${LOCAL_USER}/.tmux.conf
 
 ENV PATH=/home/${LOCAL_USER}/.npm-global/bin:/home/${LOCAL_USER}/.local/bin:/opt/llama:/usr/games:${PATH} \
     SHELL=bash \
