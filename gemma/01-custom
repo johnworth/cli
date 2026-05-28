@@ -1,0 +1,9 @@
+#!/bin/bash
+figlet "Gemma E2B" | lolcat
+echo
+echo "Local LLM dev shell  ·  Gemma 3n E2B served by llama.cpp on :${LLAMA_PORT:-8080}"
+echo
+echo "  pi                              start pi.dev (uses the local Gemma server)"
+echo "  curl :${LLAMA_PORT:-8080}/v1/models           inspect the OpenAI-compatible endpoint"
+echo "  tail -f /tmp/llama-server.log   watch model server logs"
+echo
